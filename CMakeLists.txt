@@ -3,11 +3,11 @@ project(Sea_Port_University)
 
 set(CMAKE_CXX_STANDARD 17)
 
-add_executable(Sea_Port_University main.cpp
-        source/generator.cpp
+add_executable(Sea_Port_University source/main.cpp
         include/ship.h
         include/globals.h
         include/generator.h
-        source/globals.cpp
-        source/ship.cpp
+        source/modules/generator.cpp
+        source/modules/globals.cpp
+        source/modules/ship.cpp
 )

@@ -1,6 +1,6 @@
 #include <string>
 
-#include "../include/ship.h"
+#include "../../include/ship.h"
 
 using namespace std;
 

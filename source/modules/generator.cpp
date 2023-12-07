@@ -2,7 +2,7 @@
 #include <fstream>
 #include <iostream>
 
-#include "../include/generator.h"
+#include "../../include/generator.h"
 
 using namespace std;
 

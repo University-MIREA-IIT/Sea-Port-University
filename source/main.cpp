@@ -3,8 +3,8 @@
 #include <vector>
 #include <ctime>
 
-#include "include/globals.h"
-#include "include/generator.h"
+#include "../include/globals.h"
+#include "../include/generator.h"
 
 using namespace std;
 
