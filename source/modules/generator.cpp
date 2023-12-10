@@ -12,7 +12,7 @@ int GenerationInRange(int min, int max) {
 
 string ShipNameGenerator(int length) {
     char letters[] = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    string ship_name = "";
+    string ship_name;
 
     for (int i = 0; i < length; i++) {
         ship_name += letters[GenerationInRange(1, sizeof(letters))];
@@ -21,11 +21,11 @@ string ShipNameGenerator(int length) {
     return ship_name;
 }
 
-bool ShipDataGenerator(int count) {
-    int day_time, hour_time, type_choice, weight, port_time, arrival_time, duration_time;
+bool ShipDataGenerator(int count, const string& file_name) {
+    int day_time, hour_time, type_choice, weight, unload_time, arrival_time, duration_time;
     string ship_name, ship_type;
 
-    ofstream data_file ("./data/generation.txt");
+    ofstream data_file (file_name);
     if (!data_file.is_open()) {
         cout<<"Error open file for write data."<<endl;
         return false;
@@ -53,9 +53,9 @@ bool ShipDataGenerator(int count) {
                 ship_type = "none";
         }
 
-        port_time = GenerationInRange(1, 24);
-        arrival_time = GenerationInRange(1, 8760);
-        duration_time = arrival_time + port_time;
+        unload_time = GenerationInRange(1, 24);
+        arrival_time = day_time*hour_time;
+        duration_time = arrival_time + unload_time;
 
         data_file<<ship_name<<"|"<<ship_type<<"|"<<weight<<"|";
         data_file<<day_time<<"|"<<hour_time<<"|"<<arrival_time<<"|"<<duration_time<<endl;

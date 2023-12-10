@@ -19,6 +19,10 @@ Ship::Ship(
         arrival_data(ship_arrival_data),
         planned_duration(ship_planned_duration)
         {
-    real_arrival_time = 0;
     real_duration = 0;
+}
+
+Ship::Ship(string ship_name, string ship_type, int ship_weight, int ship_arrival_time, int ship_arrival_data,
+           int ship_planned_duration) {
+
 }
