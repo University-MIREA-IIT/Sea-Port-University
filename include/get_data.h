@@ -12,4 +12,4 @@
  *
  * @return Return vector with ships objects
  */
- vector<Ship> ReadDataFile(string file_name);
+ vector<Ship> ReadDataFile(const string& file_name);

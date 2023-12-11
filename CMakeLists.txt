@@ -12,4 +12,6 @@ add_executable(Sea_Port_University source/main.cpp
         source/modules/ship.cpp
         include/get_data.h
         source/modules/get_data.cpp
+        include/utils.h
+        source/modules/utils.cpp
 )

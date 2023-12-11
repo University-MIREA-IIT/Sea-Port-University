@@ -54,7 +54,7 @@ bool ShipDataGenerator(int count, const string& file_name) {
         }
 
         unload_time = GenerationInRange(1, 24);
-        arrival_time = day_time*hour_time;
+        arrival_time = day_time*24 + hour_time;
         duration_time = arrival_time + unload_time;
 
         data_file<<ship_name<<"|"<<ship_type<<"|"<<weight<<"|";
