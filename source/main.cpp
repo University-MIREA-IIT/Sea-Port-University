@@ -15,8 +15,15 @@ int main() {
     srand(time(NULL));
 
     string file_name = "./data/generation.txt";
-    int n;
-    vector<int> modelling_result(2, 0);
+    int cranes_max_count;
+
+    vector<Ship> containers_ships;
+    vector<Ship> fluid_ships;
+    vector<Ship> cargo_ships;
+
+    ModellingStat containers_modelling_result {};
+    ModellingStat fluid_modelling_result {};
+    ModellingStat cargo_modelling_result {};
 
     cout<<"Ship count?: ";
     cin>>ships_count;
@@ -38,10 +45,6 @@ int main() {
         return 0;
     }
 
-    vector<Ship> containers_ships;
-    vector<Ship> fluid_ships;
-    vector<Ship> cargo_ships;
-
     for (Ship &ship : ships) {
         if (ship.type == "containers") containers_ships.push_back(ship);
         if (ship.type == "fluid") fluid_ships.push_back(ship);
@@ -49,16 +52,15 @@ int main() {
     }
 
     cout<<"Enter count of max cranes count: ";
-    cin>>n;
+    cin>>cranes_max_count;
 
-    modelling_result = FindLeastNumberOfCranes(n, containers_ships);
-    cout<<"Containers min fines: "<<modelling_result[1]<<" | Cranes count: "<<modelling_result[0]<<endl;
+    containers_modelling_result = FindLeastNumberOfCranes(cranes_max_count, containers_ships);
+    fluid_modelling_result = FindLeastNumberOfCranes(cranes_max_count, fluid_ships);
+    cargo_modelling_result = FindLeastNumberOfCranes(cranes_max_count, cargo_ships);
 
-    modelling_result = FindLeastNumberOfCranes(n, fluid_ships);
-    cout<<"Fluid min fines: "<<modelling_result[1]<<" | Cranes count: "<<modelling_result[0]<<endl;
+    all_fines_amount += (containers_modelling_result.fines + fluid_modelling_result.fines + cargo_modelling_result.fines);
 
-    modelling_result = FindLeastNumberOfCranes(n, cargo_ships);
-    cout<<"Cargo min fines: "<<modelling_result[1]<<" | Cranes count: "<<modelling_result[0]<<endl;
+    // CalculatingAndShowStatistics(ships);
 
     return 0;
 }

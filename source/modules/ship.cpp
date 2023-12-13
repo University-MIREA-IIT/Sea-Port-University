@@ -2,6 +2,7 @@
 
 #include "../../include/ship.h"
 #include "../../include/generator.h"
+#include "../../include/globals.h"
 
 using namespace std;
 
@@ -37,4 +38,8 @@ Ship::Ship(string ship_name, string ship_type, int ship_weight, int ship_arrival
 
     real_arrival_time = arrival_day_time*24 + arrival_hour_time + arrival_delay_time;
     unload_time = real_departure_time - real_arrival_time;
+
+    if (max_duration < abs(real_departure_time - planned_departure_time)) {
+        max_duration = abs(real_departure_time - planned_departure_time);
+    }
 }

@@ -1,6 +1,5 @@
 #include <iostream>
 #include <fstream>
-#include <sstream>
 #include <vector>
 #include <string>
 
@@ -12,7 +11,6 @@ using namespace std;
 vector<Ship> ReadDataFile(const string& file_name) {
     vector<Ship> ships;
     string read_line, ship_name, ship_type;
-    int weight, day_time, hour_time, arrival_time, duration_time;
 
     ifstream data_file(file_name);
 

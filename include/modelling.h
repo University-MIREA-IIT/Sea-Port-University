@@ -3,7 +3,8 @@
 #include <vector>
 
 #include "./ship.h"
+#include "./stats.h"
 
-int ModellingUnload(int crane_count, vector<Ship> ships);
+vector<int> ModellingUnload(int crane_count, vector<Ship> ships);
 
-vector<int> FindLeastNumberOfCranes(int max_cranes, vector<Ship> ships);
+ModellingStat FindLeastNumberOfCranes(int max_cranes, vector<Ship> & ships);
