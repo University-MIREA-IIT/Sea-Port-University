@@ -28,10 +28,10 @@ vector<Ship> ReadDataFile(const string& file_name) {
                     ship_data[0],
                     ship_data[1],
                     stoi(ship_data[2]),
-                    stoi(ship_data[3]),
                     stoi(ship_data[4]),
-                    stoi(ship_data[5]),
-                    stoi(ship_data[6])
+                    stoi(ship_data[3]),
+                    stoi(ship_data[6]),
+                    stoi(ship_data[5])
             );
         }
     }

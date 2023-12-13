@@ -8,10 +8,12 @@ add_executable(Sea_Port_University source/main.cpp
         include/globals.h
         include/generator.h
         source/modules/generator.cpp
-        source/modules/globals.cpp
+        source/globals.cpp
         source/modules/ship.cpp
         include/get_data.h
         source/modules/get_data.cpp
         include/utils.h
         source/modules/utils.cpp
+        include/modelling.h
+        source/modules/modelling.cpp
 )

@@ -1,6 +1,6 @@
-#include <iostream>
 #include <vector>
-#include <sstream>
+
+#include "../../include/ship.h"
 
 using namespace std;
 
@@ -19,4 +19,8 @@ vector<string> SplitStringToVector(const string& line, const string& delim) {
     result.push_back(line.substr(start, end));
 
     return result;
+}
+
+bool CompareByArrivalTime(const Ship& a, const Ship& b) {
+    return a.real_arrival_time < b.real_arrival_time;
 }

@@ -22,7 +22,7 @@ string ShipNameGenerator(int length) {
 }
 
 bool ShipDataGenerator(int count, const string& file_name) {
-    int day_time, hour_time, type_choice, weight, unload_time, arrival_time, duration_time;
+    int day_time, hour_time, type_choice, weight, unload_time, arrival_time, departure_time;
     string ship_name, ship_type;
 
     ofstream data_file (file_name);
@@ -47,18 +47,18 @@ bool ShipDataGenerator(int count, const string& file_name) {
                 ship_type = "fluid";
                 break;
             case 3:
-                ship_type = "cargo_ship";
+                ship_type = "cargo";
                 break;
             default:
                 ship_type = "none";
         }
 
-        unload_time = GenerationInRange(1, 24);
+        unload_time = GenerationInRange(1, 3)*24;
         arrival_time = day_time*24 + hour_time;
-        duration_time = arrival_time + unload_time;
+        departure_time = arrival_time + unload_time;
 
         data_file<<ship_name<<"|"<<ship_type<<"|"<<weight<<"|";
-        data_file<<day_time<<"|"<<hour_time<<"|"<<arrival_time<<"|"<<duration_time<<endl;
+        data_file<<day_time<<"|"<<hour_time<<"|"<<arrival_time<<"|"<<departure_time<<endl;
     }
 
     data_file.close();
