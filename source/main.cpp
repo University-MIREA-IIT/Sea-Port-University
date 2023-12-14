@@ -21,9 +21,7 @@ int main() {
     vector<Ship> fluid_ships;
     vector<Ship> cargo_ships;
 
-    ModellingStat containers_modelling_result {};
-    ModellingStat fluid_modelling_result {};
-    ModellingStat cargo_modelling_result {};
+    ModellingStats modelling_stats {};
 
     cout<<"Ship count?: ";
     cin>>ships_count;
@@ -54,13 +52,13 @@ int main() {
     cout<<"Enter count of max cranes count: ";
     cin>>cranes_max_count;
 
-    containers_modelling_result = FindLeastNumberOfCranes(cranes_max_count, containers_ships);
-    fluid_modelling_result = FindLeastNumberOfCranes(cranes_max_count, fluid_ships);
-    cargo_modelling_result = FindLeastNumberOfCranes(cranes_max_count, cargo_ships);
+    modelling_stats.containers = FindLeastNumberOfCranes(cranes_max_count, containers_ships);
+    modelling_stats.fluid = FindLeastNumberOfCranes(cranes_max_count, fluid_ships);
+    modelling_stats.cargo = FindLeastNumberOfCranes(cranes_max_count, cargo_ships);
 
-    all_fines_amount += (containers_modelling_result.fines + fluid_modelling_result.fines + cargo_modelling_result.fines);
+    all_fines_amount += (modelling_stats.containers.fines + modelling_stats.fluid.fines + modelling_stats.cargo.fines);
 
-    // CalculatingAndShowStatistics(ships);
+    CalculatingAndShowStatistics(ships, modelling_stats);
 
     return 0;
 }

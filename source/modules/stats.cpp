@@ -3,7 +3,7 @@
 #include "../../include/globals.h"
 #include "../../include/stats.h"
 
-void CalculatingAndShowStatistics(vector<Ship> & ships) {
+void CalculatingAndShowStatistics(vector<Ship> & ships, ModellingStats modelling_stats) {
     int all_durations = 0;
 
     for (Ship & ship : ships) {
