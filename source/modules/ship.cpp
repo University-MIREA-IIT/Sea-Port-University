@@ -16,7 +16,8 @@ Ship::Ship(string ship_name, string ship_type, int ship_weight, int ship_arrival
         planned_departure_time(ship_planned_departure_time),
         planned_arrival_time(ship_planned_arrival_time),
         real_departure_time(planned_departure_time),
-        unloaded(false) {
+        unloaded(false),
+        time_in_queue(0) {
     if (weight >= 75000) {
         real_departure_time += GenerationInRange(24,36);
     }

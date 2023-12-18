@@ -1,6 +1,7 @@
 #include <vector>
 
 #include "../../include/ship.h"
+#include "../../include/stats.h"
 
 using namespace std;
 
@@ -23,4 +24,8 @@ vector<string> SplitStringToVector(const string& line, const string& delim) {
 
 bool CompareByArrivalTime(const Ship& a, const Ship& b) {
     return a.real_arrival_time < b.real_arrival_time;
+}
+
+bool CompareByFines(const ModellingStat& a, const ModellingStat& b) {
+    return a.fines < b.fines;
 }

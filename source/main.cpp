@@ -8,6 +8,7 @@
 #include "../include/ship.h"
 #include "../include/get_data.h"
 #include "../include/modelling.h"
+#include "../include/write_data.h"
 
 using namespace std;
 

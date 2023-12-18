@@ -18,4 +18,6 @@ add_executable(Sea_Port_University source/main.cpp
         source/modules/modelling.cpp
         include/stats.h
         source/modules/stats.cpp
+        source/modules/write_data.cpp
+        include/write_data.h
 )

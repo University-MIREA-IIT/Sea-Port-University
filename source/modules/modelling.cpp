@@ -4,55 +4,53 @@
 #include "../../include/modelling.h"
 #include "../../include/utils.h"
 
-using namespace std;
-
-vector<int> ModellingUnload(int crane_count, vector<Ship> ships) {
-    vector<int> result = {0, 0};
-    vector<int> status_cranes(crane_count, 0);
-
+ModellingStat ModellingUnload(int crane_count, vector<Ship> ships) {
     sort(ships.begin(), ships.end(), CompareByArrivalTime);
 
+    ModellingStat data {0, 0, 0, 0, 0, ships};
+    vector<int> status_cranes(crane_count, 0);
+
     for (int real_time = 0; real_time<24*31; real_time++) {
-        for (Ship ship : ships) {
+        for (Ship ship : data.ships) {
             for (int i_crane = 0; i_crane < crane_count; i_crane++) {
                 if (!ship.unloaded) {
                     if ((real_time >= status_cranes[i_crane]) && (real_time >= ship.real_arrival_time)) {
                         status_cranes[i_crane] = ship.unload_time+real_time;
                         ship.unloaded = true;
-                        result[1]++;
+                        data.unloaded_ships++;
                         break;
                     }
                 }
             }
         }
 
-        for (Ship & ship : ships) {
+        for (Ship & ship : data.ships) {
             if ((ship.real_arrival_time <= real_time) && !ship.unloaded) {
-                result[0] += 2000;
+                ship.time_in_queue++;
+                data.fines += 2000;
             }
+        }
+
+        if (real_time%24 == 0) {
+            data.len_queue = count_if(ships.begin(), ships.end(), [](const Ship& ship) {
+                return !ship.unloaded;
+            });
+            data.count_queues++;
         }
     }
 
-    return result;
+    data.cranes_count = crane_count;
+
+    return data;
 }
 
-ModellingStat FindLeastNumberOfCranes(int max_cranes, vector<Ship> & ships) {
-    vector<int> cranes_modelling(max_cranes, 0);
-    vector<int> unloaded_ships_modelling(max_cranes, 0);
-    vector<int> modelling_result = {0, 0};
-    ModellingStat result {};
+ModellingStat FindLeastNumberOfCranes(int max_cranes, vector<Ship>& ships) {
+    vector<ModellingStat> results;
 
+    results.reserve(max_cranes);
     for (int i = 0; i < max_cranes; i++) {
-        modelling_result = ModellingUnload(i+1, ships);
-        cranes_modelling[i] = modelling_result[0];
-        unloaded_ships_modelling[i] = modelling_result[1];
+        results.push_back(ModellingUnload(i+1, ships));
     }
 
-    result.cranes_count = find(cranes_modelling.begin(), cranes_modelling.end(),
-                     *min_element(cranes_modelling.begin(), cranes_modelling.end())) - cranes_modelling.begin();
-    result.fines = cranes_modelling[result.cranes_count];
-    result.unloaded_ships = unloaded_ships_modelling[result.cranes_count];
-    result.cranes_count += 1;
-
-    return result;
+    return *min_element(results.begin(), results.end(), CompareByFines);
 }
