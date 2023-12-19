@@ -17,6 +17,7 @@ public:
     int real_arrival_time;
 
     int unload_time;
+    int start_unload_time;
     int time_in_queue;
     bool unloaded;
 
