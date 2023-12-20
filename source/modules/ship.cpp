@@ -6,6 +6,16 @@
 
 using namespace std;
 
+/**
+ * @brief Data generation for ship with delay
+ *
+ * @param ship_name Ship name
+ * @param ship_type Ship type
+ * @param ship_arrival_hour_time Ship arrival time in hours
+ * @param ship_arrival_day_time Ship arrival time in days
+ * @param ship_planned_departure_time Ship planned departure time in seconds
+ * @param ship_planned_arrival_time Ship planned arrival time in seconds
+ */
 Ship::Ship(string ship_name, string ship_type, int ship_weight, int ship_arrival_hour_time, int ship_arrival_day_time,
         int ship_planned_departure_time, int ship_planned_arrival_time):
         name(std::move(ship_name)),

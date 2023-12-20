@@ -7,7 +7,7 @@
 
 void CalculatingAndShowStatistics(vector<Ship>& ships, ModellingStats& modelling_stats) {
     int all_durations = 0;
-    float all_queue_len = 0, all_queue_time = 0;
+    float all_queue_len, all_queue_time = 0;
 
     for (Ship& ship : ships) {
         all_durations += abs(ship.real_departure_time - ship.planned_departure_time);
