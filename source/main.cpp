@@ -15,7 +15,7 @@ using namespace std;
 int main() {
     srand(time(NULL));
 
-    string file_name = "./data/generation.txt";
+    string generation_file_name = "./data/generation.txt", stats_file_name = "./data/stats.txt";
     int cranes_max_count;
 
     vector<Ship> containers_ships;
@@ -28,14 +28,14 @@ int main() {
     cin>>ships_count;
 
     cout<<"Start generation process..."<<endl;
-    if (ShipDataGenerator(ships_count, file_name)) {
+    if (ShipDataGenerator(ships_count, generation_file_name)) {
         cout<<"Generation complete success."<<endl;
     } else {
         cout<<"Generation complete with errors! Exit."<<endl;
         return 0;
     }
 
-    vector<Ship> ships = ReadDataFile(file_name);
+    vector<Ship> ships = ReadDataFile(generation_file_name);
 
     if (!ships.empty()) {
         cout<<"The ship data was successfully read from the file."<<endl;
@@ -60,6 +60,14 @@ int main() {
     all_fines_amount += (modelling_stats.containers.fines + modelling_stats.fluid.fines + modelling_stats.cargo.fines);
 
     CalculatingAndShowStatistics(ships, modelling_stats);
+
+    cout<<"Start write stats process..."<<endl;
+    if (WriteStatsDataToFile(stats_file_name, modelling_stats)) {
+        cout<<"Write stats complete success."<<endl;
+    } else {
+        cout<<"Write stats complete with errors! Exit."<<endl;
+        return 0;
+    }
 
     return 0;
 }
